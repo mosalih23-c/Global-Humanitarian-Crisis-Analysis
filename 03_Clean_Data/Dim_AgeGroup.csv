@@ -1,0 +1,7 @@
+﻿AgeGroup,AgeSort,AgeBand
+0-4 years,1,Children (0-17)
+5-11 years,2,Children (0-17)
+12-17 years,3,Children (0-17)
+18-59 years,4,Adults (18-59)
+60+ years,5,Older (60+)
+Unspecified,6,Unspecified

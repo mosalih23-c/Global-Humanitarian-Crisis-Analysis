@@ -1,0 +1,11 @@
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+05_PowerBI/_skeleton/
+
+# Python
+__pycache__/
+*.pyc
+
+# Office temp files
+~$*

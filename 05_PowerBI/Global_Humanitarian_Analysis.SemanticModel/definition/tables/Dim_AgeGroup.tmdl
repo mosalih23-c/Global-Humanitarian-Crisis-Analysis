@@ -1,0 +1,41 @@
+table Dim_AgeGroup
+	lineageTag: be499651-50a0-444f-05aa-debdc90da4f6
+
+	column AgeGroup
+		dataType: string
+		sortByColumn: AgeSort
+		lineageTag: 7d9cb64d-03b8-4ae8-f290-6401c6c38e8d
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeSort
+		dataType: int64
+		formatString: #,0
+		lineageTag: dea4b6fa-6211-016e-6a35-a8685810896d
+		summarizeBy: none
+		sourceColumn: AgeSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBand
+		dataType: string
+		lineageTag: 4f9c771e-5c87-025c-96a6-3426fdafa13c
+		summarizeBy: none
+		sourceColumn: AgeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_AgeGroup = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_AgeGroup.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"AgeGroup", type text}, {"AgeSort", Int64.Type}, {"AgeBand", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

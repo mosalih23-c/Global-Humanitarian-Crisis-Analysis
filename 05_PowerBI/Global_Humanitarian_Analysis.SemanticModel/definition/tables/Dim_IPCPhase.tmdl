@@ -1,0 +1,59 @@
+table Dim_IPCPhase
+	lineageTag: 9e28aee2-4912-67e2-06fa-b466bdd05f03
+
+	column PhaseCode
+		dataType: string
+		lineageTag: 4ff5d7eb-81b4-a16c-3c00-f60181325f25
+		summarizeBy: none
+		sourceColumn: PhaseCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhaseNumber
+		dataType: int64
+		formatString: #,0
+		lineageTag: 149508b7-35e9-c23c-47db-0e8979db9baa
+		summarizeBy: none
+		sourceColumn: PhaseNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhaseName
+		dataType: string
+		sortByColumn: PhaseNumber
+		lineageTag: b04540b0-42fc-b4c4-044e-d54778fcbf83
+		summarizeBy: none
+		sourceColumn: PhaseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPhase3Plus
+		dataType: int64
+		formatString: #,0
+		lineageTag: 987dd4e0-3867-650f-512b-1dc6bab3c11f
+		summarizeBy: none
+		sourceColumn: IsPhase3Plus
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhaseColor
+		dataType: string
+		isHidden
+		lineageTag: 91e271fd-c0fc-c64c-eee6-a393d1ab3155
+		summarizeBy: none
+		sourceColumn: PhaseColor
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_IPCPhase = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_IPCPhase.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PhaseCode", type text}, {"PhaseNumber", Int64.Type}, {"PhaseName", type text}, {"IsPhase3Plus", Int64.Type}, {"PhaseColor", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

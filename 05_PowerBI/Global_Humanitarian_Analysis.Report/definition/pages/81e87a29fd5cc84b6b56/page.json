@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "81e87a29fd5cc84b6b56",
+  "displayName": "Internal Displacement",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "4106a69087c05c8bcde3",
+      "target": "5df18345f3b3da67062a",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4106a69087c05c8bcde3",
+      "target": "a699fb2e8af46fffdeab",
+      "type": "NoFilter"
+    }
+  ]
+}

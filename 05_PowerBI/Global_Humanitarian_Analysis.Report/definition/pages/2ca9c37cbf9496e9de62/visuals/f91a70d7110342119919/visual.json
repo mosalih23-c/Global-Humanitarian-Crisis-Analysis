@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "f91a70d7110342119919",
+  "position": {
+    "x": 32,
+    "y": 500,
+    "z": 9000,
+    "height": 556,
+    "width": 900,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Methodology",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#0B2545",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Sources: UNHCR Refugee Data Finder (2015 - mid-2026), IDMC Global Internal Displacement Database (2015-2025), IPC/CH country numbers (downloaded 5 Dec 2026).",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Cleaning (Python/pandas): removed 48 exact duplicate UNHCR rows; dropped constant columns; excluded 5,967 'IDP_IDMC' rows from UNHCR to avoid double counting with IDMC; trimmed labels; split period into Year + End-year/Mid-year.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. IDMC reshaped to long format with stock (IDPs at 31 Dec) and flows (new displacements during the year) kept separate - they must never be added together. Blank = not reported, not zero.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. IPC/CH: footer notes removed, numbers parsed, Phase 3+ validated as Phase 3 + 4 + 5 for all 39 countries; Gaza Strip mapped to PSE.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "5. Model: star schema - 4 fact tables, 5 dimensions; Dim_Country links all sources by ISO3 (inactive origin relationship used via USERELATIONSHIP).",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "6. Measures pick the latest available period automatically (Mid-2026 for UNHCR, 2025 for IDMC) unless a year is selected.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Prepared by Mohamed Salih  |  salihmohamed169@gmail.com",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#5B6770",
+                      "fontFamily": "Segoe UI",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

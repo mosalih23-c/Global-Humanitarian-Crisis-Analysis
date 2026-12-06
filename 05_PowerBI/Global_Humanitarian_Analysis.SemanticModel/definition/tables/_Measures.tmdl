@@ -1,0 +1,574 @@
+table _Measures
+	lineageTag: 66032ea1-6fbc-19b4-4351-493c4c225760
+
+	measure 'Selected Year' = MAX ( Dim_Year[Year] )
+		formatString: 0
+		displayFolder: 0 Helpers
+		lineageTag: 3d690309-4105-ba50-dd66-7510235a90f7
+
+	measure 'UNHCR Year Shown' = ```
+			VAR sel = [Selected Year]
+			RETURN
+			    CALCULATE ( MAX ( Fact_UNHCR_Population[Year] ), REMOVEFILTERS ( Fact_UNHCR_Population ), REMOVEFILTERS ( Dim_Year ), Fact_UNHCR_Population[Year] <= sel )
+			```
+		formatString: 0
+		displayFolder: 0 Helpers
+		lineageTag: c55c3155-9d42-fc94-dce1-8054caf818ec
+
+	measure 'IDMC Year Shown' = ```
+			VAR sel = [Selected Year]
+			RETURN
+			    CALCULATE ( MAX ( Fact_IDMC_Displacement[Year] ), REMOVEFILTERS ( Fact_IDMC_Displacement ), REMOVEFILTERS ( Dim_Year ), Fact_IDMC_Displacement[Year] <= sel )
+			```
+		formatString: 0
+		displayFolder: 0 Helpers
+		lineageTag: 6ca8b064-d250-f92a-b714-2d856cf8d7ac
+
+	measure 'UNHCR Period Label' = ```
+			VAR y = [UNHCR Year Shown]
+			RETURN
+			    IF ( y = 2026, "Mid-2026 (latest, preliminary)", "End-" & y ) & "  |  Source: UNHCR"
+			```
+		displayFolder: 0 Helpers
+		lineageTag: b7a623d4-779d-7169-a7b7-c4f3c82e6e8f
+
+	measure 'IDMC Period Label' = "End-" & [IDMC Year Shown] & "  |  Source: IDMC GIDD"
+		displayFolder: 0 Helpers
+		lineageTag: 09bddb83-b482-1591-53ca-da6eb19f0f93
+
+	measure 'IPC Period Label' = "Current & projected analyses " & FORMAT ( MIN ( Fact_IPC_FoodInsecurity[PeriodFrom] ), "mmm yyyy" ) & " - " & FORMAT ( MAX ( Fact_IPC_FoodInsecurity[PeriodTo] ), "mmm yyyy" ) & "  |  Source: IPC / CH"
+		displayFolder: 0 Helpers
+		lineageTag: 9a42bfde-2487-5694-8ec1-c48645bf9f12
+
+	measure 'UNHCR Population' = SUM ( Fact_UNHCR_Population[Population] )
+		formatString: #,0
+		displayFolder: 1 UNHCR
+		lineageTag: 2c539136-13b5-335d-a560-2b0786edf31d
+
+	measure 'Refugees (UNHCR mandate)' = CALCULATE ( [UNHCR Population], Fact_UNHCR_Population[PopTypeCode] = "REF_UNHCR" )
+		formatString: #,0
+		displayFolder: 1 UNHCR
+		lineageTag: 00c19073-969c-e0a7-9de1-c2e0d955e4f9
+
+	measure 'Asylum-seekers' = CALCULATE ( [UNHCR Population], Fact_UNHCR_Population[PopTypeCode] = "ASY" )
+		formatString: #,0
+		displayFolder: 1 UNHCR
+		lineageTag: ae5f3c96-2f77-ba47-ed88-80cb12fe2203
+
+	measure 'Palestine Refugees (UNRWA)' = CALCULATE ( [UNHCR Population], Fact_UNHCR_Population[PopTypeCode] = "REF_UNRWA" )
+		formatString: #,0
+		displayFolder: 1 UNHCR
+		lineageTag: eb438201-2bfe-8c29-b24b-733f5e246fcb
+
+	measure 'Other People in Need of Intl Protection' = CALCULATE ( [UNHCR Population], Fact_UNHCR_Population[PopTypeCode] = "OIP" )
+		formatString: #,0
+		displayFolder: 1 UNHCR
+		lineageTag: 8c2ea050-f650-271a-4653-a1d0a9cb5c66
+
+	measure 'Refugee Returnees' = CALCULATE ( [UNHCR Population], Fact_UNHCR_Population[PopTypeCode] = "RET" )
+		formatString: #,0
+		displayFolder: 1 UNHCR
+		lineageTag: 3e521645-9f5f-7466-6d22-22a0d1018af3
+
+	measure 'Stateless People' = CALCULATE ( [UNHCR Population], Fact_UNHCR_Population[PopTypeCode] IN { "STA", "STA_ND", "STA_D" } )
+		formatString: #,0
+		displayFolder: 1 UNHCR
+		lineageTag: 7cabcd7b-64ba-5820-88a9-9020a24829ea
+
+	measure 'Refugees' = ```
+			VAR y = [UNHCR Year Shown]
+			RETURN
+			    CALCULATE ( [Refugees (UNHCR mandate)], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: 686c78d1-be43-1116-44ba-08665a92845b
+
+	measure 'Asylum Seekers' = ```
+			VAR y = [UNHCR Year Shown]
+			RETURN
+			    CALCULATE ( [Asylum-seekers], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: abdfa2ba-b713-e97f-c7c5-4ee2adaa8bb7
+
+	measure 'Palestine Refugees' = ```
+			VAR y = [UNHCR Year Shown]
+			RETURN
+			    CALCULATE ( [Palestine Refugees (UNRWA)], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: 7ab19207-0083-181f-6c8d-7d972e72b2c9
+
+	measure 'Other in Need of Protection' = ```
+			VAR y = [UNHCR Year Shown]
+			RETURN
+			    CALCULATE ( [Other People in Need of Intl Protection], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: f9d02331-2473-50fa-5247-dc6747d12740
+
+	measure 'Refugees by Origin' = CALCULATE ( [Refugees], USERELATIONSHIP ( Fact_UNHCR_Population[OriginISO3], Dim_Country[ISO3] ), KEEPFILTERS ( Dim_Country[IsAggregate] = 0 ) )
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: e3620215-ce77-9adc-a94c-88778cd2ac68
+
+	measure 'Host Countries' = ```
+			VAR y = [UNHCR Year Shown]
+			RETURN
+			    CALCULATE ( DISTINCTCOUNT ( Fact_UNHCR_Population[AsylumISO3] ), Fact_UNHCR_Population[PopTypeCode] = "REF_UNHCR", REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: 19d4ed18-b763-1024-f7d7-f0f8b1ad9c17
+
+	measure 'UNHCR Demographic Year' = ```
+			VAR sel = [Selected Year]
+			RETURN
+			    CALCULATE ( MAX ( Fact_UNHCR_Population[Year] ), REMOVEFILTERS ( Fact_UNHCR_Population ), REMOVEFILTERS ( Dim_Year ), Fact_UNHCR_Population[Year] <= sel, Fact_UNHCR_Population[PopTypeCode] = "REF_UNHCR", Fact_UNHCR_Population[Sex] IN { "Female", "Male" } )
+			```
+		formatString: 0
+		displayFolder: 0 Helpers
+		lineageTag: 3909f0ac-1773-a074-2297-5d792fb9af06
+
+	measure 'Demographic Period Label' = "End-" & [UNHCR Demographic Year] & " (latest period with sex & age data)  |  Source: UNHCR"
+		displayFolder: 0 Helpers
+		lineageTag: 0ce7c0c4-e31b-30e5-8210-da4f3cb4c174
+
+	measure 'Refugees (Demographic Period)' = ```
+			VAR y = [UNHCR Demographic Year]
+			RETURN
+			    CALCULATE ( [Refugees (UNHCR mandate)], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: 0ae2e8e4-cad6-8095-93cc-c2125e3ca928
+
+	measure 'Refugees with Demographics' = CALCULATE ( [Refugees (Demographic Period)], KEEPFILTERS ( Fact_UNHCR_Population[Sex] IN { "Female", "Male" } ), KEEPFILTERS ( Dim_AgeGroup[AgeGroup] <> "Unspecified" ) )
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: 053aa9a7-e008-4a99-2b96-8722ab9c0100
+
+	measure 'Women and Girls %' = ```
+			DIVIDE (
+			    CALCULATE ( [Refugees (Demographic Period)], KEEPFILTERS ( Fact_UNHCR_Population[Sex] = "Female" ) ),
+			    CALCULATE ( [Refugees (Demographic Period)], KEEPFILTERS ( Fact_UNHCR_Population[Sex] IN { "Female", "Male" } ) )
+			)
+			```
+		formatString: 0.0%
+		displayFolder: 2 UNHCR Selected
+		lineageTag: faa917dc-140f-6e3a-8d34-4c355300aca9
+
+	measure 'Children %' = ```
+			DIVIDE (
+			    CALCULATE ( [Refugees (Demographic Period)], KEEPFILTERS ( Dim_AgeGroup[AgeBand] = "Children (0-17)" ) ),
+			    CALCULATE ( [Refugees (Demographic Period)], KEEPFILTERS ( Dim_AgeGroup[AgeGroup] <> "Unspecified" ) )
+			)
+			```
+		formatString: 0.0%
+		displayFolder: 2 UNHCR Selected
+		lineageTag: 267f8bd6-3d18-bad2-53a0-da700dbdbcd8
+
+	measure 'Top 10 Host Countries' = ```
+			VAR r = RANKX ( ALLSELECTED ( Dim_Country[Country] ), [Refugees], , DESC )
+			RETURN
+			    IF ( NOT ISBLANK ( [Refugees] ) && r <= 10, [Refugees] )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: 25bb63e3-0477-99eb-a909-047298b40a0a
+
+	measure 'Top 10 Origin Countries' = ```
+			VAR r = RANKX ( ALLSELECTED ( Dim_Country[Country] ), [Refugees by Origin], , DESC )
+			RETURN
+			    IF ( NOT ISBLANK ( [Refugees by Origin] ) && r <= 10, [Refugees by Origin] )
+			```
+		formatString: #,0
+		displayFolder: 2 UNHCR Selected
+		lineageTag: cbe7bd6b-52ba-12fe-dc78-ae0af44c035f
+
+	measure 'Conflict IDPs' = CALCULATE ( SUM ( Fact_IDMC_Displacement[Value] ), Fact_IDMC_Displacement[Cause] = "Conflict", Fact_IDMC_Displacement[Metric] = "IDPs (stock)" )
+		formatString: #,0
+		displayFolder: 3 IDMC
+		lineageTag: 00f0e44e-c64b-085a-3570-90ee35ac85ef
+
+	measure 'Disaster IDPs' = CALCULATE ( SUM ( Fact_IDMC_Displacement[Value] ), Fact_IDMC_Displacement[Cause] = "Disaster", Fact_IDMC_Displacement[Metric] = "IDPs (stock)" )
+		formatString: #,0
+		displayFolder: 3 IDMC
+		lineageTag: 70ff6bfd-a618-7995-5edd-a15080fd463d
+
+	measure 'Total IDPs' = [Conflict IDPs] + [Disaster IDPs]
+		formatString: #,0
+		displayFolder: 3 IDMC
+		lineageTag: 3c2bbc20-0ea3-3d37-fe09-b133303b8bde
+
+	measure 'Conflict Displacements' = CALCULATE ( SUM ( Fact_IDMC_Displacement[Value] ), Fact_IDMC_Displacement[Cause] = "Conflict", Fact_IDMC_Displacement[Metric] = "New displacements (flow)" )
+		formatString: #,0
+		displayFolder: 3 IDMC
+		lineageTag: 5f98b792-b33f-5c04-dc23-0dcb3e081146
+
+	measure 'Disaster Displacements' = CALCULATE ( SUM ( Fact_IDMC_Displacement[Value] ), Fact_IDMC_Displacement[Cause] = "Disaster", Fact_IDMC_Displacement[Metric] = "New displacements (flow)" )
+		formatString: #,0
+		displayFolder: 3 IDMC
+		lineageTag: f8417729-7e88-ed8d-473d-f0577033debb
+
+	measure 'Conflict IDPs (Latest)' = ```
+			VAR y = [IDMC Year Shown]
+			RETURN
+			    CALCULATE ( [Conflict IDPs], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 4 IDMC Selected
+		lineageTag: b9af343f-315e-1df1-694e-f8fe5aed328b
+
+	measure 'Disaster IDPs (Latest)' = ```
+			VAR y = [IDMC Year Shown]
+			RETURN
+			    CALCULATE ( [Disaster IDPs], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 4 IDMC Selected
+		lineageTag: b6185e74-3818-3411-d4b7-dfcd09bce58f
+
+	measure 'Total IDPs (Latest)' = [Conflict IDPs (Latest)] + [Disaster IDPs (Latest)]
+		formatString: #,0
+		displayFolder: 4 IDMC Selected
+		lineageTag: 1c6b5ce7-f75d-8f48-7d7c-953a45b4f389
+
+	measure 'Conflict Displacements (Latest)' = ```
+			VAR y = [IDMC Year Shown]
+			RETURN
+			    CALCULATE ( [Conflict Displacements], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 4 IDMC Selected
+		lineageTag: 649c7a28-4488-3488-b184-f47a8481733d
+
+	measure 'Disaster Displacements (Latest)' = ```
+			VAR y = [IDMC Year Shown]
+			RETURN
+			    CALCULATE ( [Disaster Displacements], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			```
+		formatString: #,0
+		displayFolder: 4 IDMC Selected
+		lineageTag: ec749c3a-7ce3-6dc9-40df-389b372ec467
+
+	measure 'Conflict IDPs YoY %' = ```
+			VAR y = [IDMC Year Shown]
+			VAR cur = CALCULATE ( [Conflict IDPs], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y )
+			VAR prev = CALCULATE ( [Conflict IDPs], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = y - 1 )
+			RETURN
+			    DIVIDE ( cur - prev, prev )
+			```
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 4 IDMC Selected
+		lineageTag: 5380f07f-4fba-471c-303a-a5522798716a
+
+	measure 'Top 10 Conflict IDP Countries' = ```
+			VAR r = RANKX ( ALLSELECTED ( Dim_Country[Country] ), [Conflict IDPs (Latest)], , DESC )
+			RETURN
+			    IF ( NOT ISBLANK ( [Conflict IDPs (Latest)] ) && r <= 10, [Conflict IDPs (Latest)] )
+			```
+		formatString: #,0
+		displayFolder: 4 IDMC Selected
+		lineageTag: 02314329-03fe-848a-83bb-bdbcbe8b7116
+
+	measure 'Top 10 Disaster Displacement Countries' = ```
+			VAR r = RANKX ( ALLSELECTED ( Dim_Country[Country] ), [Disaster Displacements (Latest)], , DESC )
+			RETURN
+			    IF ( NOT ISBLANK ( [Disaster Displacements (Latest)] ) && r <= 10, [Disaster Displacements (Latest)] )
+			```
+		formatString: #,0
+		displayFolder: 4 IDMC Selected
+		lineageTag: 09463e32-d16f-aea4-55b2-98fccb9744bc
+
+	measure 'People in Phase 3+' = SUM ( Fact_IPC_FoodInsecurity[Phase3Plus] )
+		formatString: #,0
+		displayFolder: 5 IPC
+		lineageTag: a4463d1d-f63a-53eb-825b-bc8e652c9910
+
+	measure 'People in Phase 4+' = SUM ( Fact_IPC_FoodInsecurity[Phase4] ) + SUM ( Fact_IPC_FoodInsecurity[Phase5] )
+		formatString: #,0
+		displayFolder: 5 IPC
+		lineageTag: 092a56a8-b453-d0e2-2524-259401d8babb
+
+	measure 'People in Phase 5' = SUM ( Fact_IPC_FoodInsecurity[Phase5] )
+		formatString: #,0
+		displayFolder: 5 IPC
+		lineageTag: 5d342c34-d9d4-142a-f99b-3073f69fd839
+
+	measure 'Analysed Population' = SUM ( Fact_IPC_FoodInsecurity[AnalysedPopulation] )
+		formatString: #,0
+		displayFolder: 5 IPC
+		lineageTag: 9dd6c01e-0ae8-0c3e-38ef-83a70439a9fb
+
+	measure 'Phase 3+ Share' = DIVIDE ( [People in Phase 3+], [Analysed Population] )
+		formatString: 0.0%
+		displayFolder: 5 IPC
+		lineageTag: 3df1a234-ff83-811a-0e32-c7cfd66f1d64
+
+	measure 'Countries Analysed' = DISTINCTCOUNT ( Fact_IPC_FoodInsecurity[ISO3] )
+		formatString: #,0
+		displayFolder: 5 IPC
+		lineageTag: 19279f9f-1bb0-915c-0636-058ec20ad21f
+
+	measure 'Phase Population' = SUM ( Fact_IPC_Phase[Population] )
+		formatString: #,0
+		displayFolder: 5 IPC
+		lineageTag: 4154f636-9277-d3e4-ac3a-a3d3381d25f1
+
+	measure 'Top 10 Phase 3+ Countries' = ```
+			VAR r = RANKX ( ALLSELECTED ( Dim_Country[Country] ), [People in Phase 3+], , DESC )
+			RETURN
+			    IF ( NOT ISBLANK ( [People in Phase 3+] ) && r <= 10, [People in Phase 3+] )
+			```
+		formatString: #,0
+		displayFolder: 5 IPC
+		lineageTag: 6184de1b-54c6-d40e-bc54-8bf915295237
+
+	measure 'Total Displaced (IDPs + Refugees Abroad)' = [Total IDPs (Latest)] + [Refugees by Origin]
+		formatString: #,0
+		displayFolder: 6 Nexus
+		lineageTag: 201a8ad1-b093-3547-3c73-b061712e8d98
+
+	measure 'Top 10 Displacement Crises' = ```
+			VAR r = RANKX ( ALLSELECTED ( Dim_Country[Country] ), [Total Displaced (IDPs + Refugees Abroad)], , DESC )
+			RETURN
+			    IF ( NOT ISBLANK ( [Total Displaced (IDPs + Refugees Abroad)] ) && r <= 10, [Total Displaced (IDPs + Refugees Abroad)] )
+			```
+		formatString: #,0
+		displayFolder: 6 Nexus
+		lineageTag: ded423ff-beb0-bab0-4d3c-d2ac5fc7a335
+
+	measure 'DQ Refugees in Extract' = SUM ( DQ_UNHCR_Period_Coverage[Refugees] )
+		formatString: #,0
+		displayFolder: 8 Data Quality
+		lineageTag: 2a209819-f924-bd2f-672b-05938bf2c283
+
+	measure 'DQ Host Countries Reporting' = SUM ( DQ_UNHCR_Period_Coverage[HostCountriesReporting] )
+		formatString: #,0
+		displayFolder: 8 Data Quality
+		lineageTag: 57baca97-0969-e866-0e72-a13512e08fda
+
+	measure 'Displaced per Person in Phase 3+' = DIVIDE ( [Total IDPs (Latest)], [People in Phase 3+] )
+		formatString: 0.00
+		displayFolder: 6 Nexus
+		lineageTag: 597e8b87-a8bf-94a4-ba06-b68178b4b4d4
+
+	measure 'KPI Refugees' = ```
+			VAR v = [Refugees]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 13f0344a-70a1-dd84-44db-afa8b7e17925
+
+	measure 'KPI Asylum Seekers' = ```
+			VAR v = [Asylum Seekers]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: e31f5d40-65e0-aaff-a540-011fa73d1f77
+
+	measure 'KPI Palestine Refugees' = ```
+			VAR v = [Palestine Refugees]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: cd43b7eb-9d99-7461-76d4-003ab6a2335b
+
+	measure 'KPI Other in Need of Protection' = ```
+			VAR v = [Other in Need of Protection]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 4d1c15c9-a05b-f31f-4bdd-7579c9d6794e
+
+	measure 'KPI Conflict IDPs (Latest)' = ```
+			VAR v = [Conflict IDPs (Latest)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: af745938-4ba5-e606-61a0-bb3b03509187
+
+	measure 'KPI Disaster IDPs (Latest)' = ```
+			VAR v = [Disaster IDPs (Latest)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 2507e7fa-098c-f4fc-fd8d-fc687e4b5ec4
+
+	measure 'KPI Total IDPs (Latest)' = ```
+			VAR v = [Total IDPs (Latest)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: b9a94e2c-ca80-ceb5-1ff2-dc06485fbabf
+
+	measure 'KPI Conflict Displacements (Latest)' = ```
+			VAR v = [Conflict Displacements (Latest)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 3efa02fa-e048-5f2e-1f9d-fae34874de2c
+
+	measure 'KPI Disaster Displacements (Latest)' = ```
+			VAR v = [Disaster Displacements (Latest)]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: a516b5a9-0d6a-cb71-733a-ca5dde9a3243
+
+	measure 'KPI People in Phase 3+' = ```
+			VAR v = [People in Phase 3+]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 4288e1ce-d857-f2ee-e9cc-c034bd787bb8
+
+	measure 'KPI People in Phase 4+' = ```
+			VAR v = [People in Phase 4+]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 47df5803-f0f8-e23f-ffae-85e90b6419d5
+
+	measure 'KPI People in Phase 5' = ```
+			VAR v = [People in Phase 5]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 8581fd61-0b6a-a1e0-3508-81b4facaaf69
+
+	measure 'KPI Analysed Population' = ```
+			VAR v = [Analysed Population]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( v ), "--",
+			        v >= 1e9, FORMAT ( v / 1e9, "0.00" ) & "bn",
+			        v >= 1e6, FORMAT ( v / 1e6, "0.0" ) & "M",
+			        v >= 1e3, FORMAT ( v / 1e3, "0.0" ) & "K",
+			        FORMAT ( v, "#,0" )
+			    )
+			```
+		displayFolder: 7 KPI Cards
+		lineageTag: 04ee311c-ebc0-6bf4-fd95-6466573c7ea5
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: da984e42-a589-9bbd-ac49-6ef0cbadcee2
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

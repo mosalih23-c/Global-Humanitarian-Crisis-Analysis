@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "9c76efd99d37b30f6680",
+  "position": {
+    "x": 32,
+    "y": 66,
+    "z": 3000,
+    "height": 34,
+    "width": 1300,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Refugees and asylum-seekers by host country, origin, sex and age  |  Source: UNHCR Refugee Data Finder",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#BFD7EA",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

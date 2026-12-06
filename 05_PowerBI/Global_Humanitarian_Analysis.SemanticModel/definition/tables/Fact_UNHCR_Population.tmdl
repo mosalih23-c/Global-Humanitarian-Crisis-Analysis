@@ -1,0 +1,102 @@
+table Fact_UNHCR_Population
+	lineageTag: f620e083-06f1-e3e0-c373-f87440afeb75
+
+	column PeriodLabel
+		dataType: string
+		lineageTag: 535b574f-205f-7e1d-43d8-a3e3b4dc7cd1
+		summarizeBy: none
+		sourceColumn: PeriodLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		isHidden
+		lineageTag: c522714f-5188-f24e-f177-d409307b1a9b
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodType
+		dataType: string
+		lineageTag: 0bc6f8ff-aba0-67b1-b9c2-518852815c19
+		summarizeBy: none
+		sourceColumn: PeriodType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodDate
+		dataType: dateTime
+		isHidden
+		lineageTag: 477a97f7-6da8-8cdf-4b38-638c6d43f883
+		summarizeBy: none
+		sourceColumn: PeriodDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column AsylumISO3
+		dataType: string
+		isHidden
+		lineageTag: b5cf5e0d-f895-6081-afd7-dbd451c726b3
+		summarizeBy: none
+		sourceColumn: AsylumISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column OriginISO3
+		dataType: string
+		isHidden
+		lineageTag: 64a8056e-e7a1-e149-c0a0-c760cebd1218
+		summarizeBy: none
+		sourceColumn: OriginISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopTypeCode
+		dataType: string
+		isHidden
+		lineageTag: 23c08cdd-c273-e7fa-c0c0-19eae5ca79f6
+		summarizeBy: none
+		sourceColumn: PopTypeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sex
+		dataType: string
+		lineageTag: c60cb520-b6df-4c11-3a91-518da33a5d94
+		summarizeBy: none
+		sourceColumn: Sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		isHidden
+		lineageTag: 9cdd6bef-33fb-9eb9-e721-113a499c3769
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6fcf4d84-5696-2ed8-68af-401689c92300
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_UNHCR_Population = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_UNHCR_Population.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PeriodLabel", type text}, {"Year", Int64.Type}, {"PeriodType", type text}, {"PeriodDate", type date}, {"AsylumISO3", type text}, {"OriginISO3", type text}, {"PopTypeCode", type text}, {"Sex", type text}, {"AgeGroup", type text}, {"Population", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,41 @@
+relationship 5c4bd595-9ff5-1033-afe1-36bff6702006
+	fromColumn: Fact_UNHCR_Population.AsylumISO3
+	toColumn: Dim_Country.ISO3
+
+relationship 202b25f9-8ffd-30a6-86ba-5abaac80e081
+	isActive: false
+	fromColumn: Fact_UNHCR_Population.OriginISO3
+	toColumn: Dim_Country.ISO3
+
+relationship a203525c-f79c-0043-d11c-b0799e5d29cc
+	fromColumn: Fact_UNHCR_Population.Year
+	toColumn: Dim_Year.Year
+
+relationship ce768e8c-139a-8b0c-63bd-d3b63a435d30
+	fromColumn: Fact_UNHCR_Population.PopTypeCode
+	toColumn: Dim_PopulationType.PopTypeCode
+
+relationship 027631a9-ef51-4cf0-f63b-939191bb1e41
+	fromColumn: Fact_UNHCR_Population.AgeGroup
+	toColumn: Dim_AgeGroup.AgeGroup
+
+relationship 9c785f6c-aa7e-9acd-c9c4-19ecd1269976
+	fromColumn: Fact_IDMC_Displacement.ISO3
+	toColumn: Dim_Country.ISO3
+
+relationship 12aa1d22-19df-df09-37f6-e8d473694dc0
+	fromColumn: Fact_IDMC_Displacement.Year
+	toColumn: Dim_Year.Year
+
+relationship fda583aa-341d-d0fd-0021-b56fe4492971
+	fromColumn: Fact_IPC_FoodInsecurity.ISO3
+	toColumn: Dim_Country.ISO3
+
+relationship 9dbbea6d-99de-ccd8-d735-50e1c79a25be
+	fromColumn: Fact_IPC_Phase.ISO3
+	toColumn: Dim_Country.ISO3
+
+relationship 53be93e9-91f2-6ea5-cfe2-679767bbda72
+	fromColumn: Fact_IPC_Phase.PhaseCode
+	toColumn: Dim_IPCPhase.PhaseCode
+

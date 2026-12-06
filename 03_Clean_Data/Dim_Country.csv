@@ -1,0 +1,232 @@
+﻿ISO3,Country,Region,MapName,InIPC,IsAggregate
+AB9,Abyei Area,Eastern and Southern Africa,Abyei Area,0,0
+AFG,Afghanistan,Asia and the Pacific,Afghanistan,1,0
+ALB,Albania,Europe,Albania,0,0
+DZA,Algeria,Middle East and North Africa,Algeria,0,0
+ASM,American Samoa,Asia and the Pacific,American Samoa,0,0
+AND,Andorra,Europe,Andorra,0,0
+AGO,Angola,Eastern and Southern Africa,Angola,0,0
+AIA,Anguilla (GBR),Americas,Anguilla (GBR),0,0
+ATG,Antigua and Barbuda,Americas,Antigua and Barbuda,0,0
+ARG,Argentina,Americas,Argentina,0,0
+ARM,Armenia,Europe,Armenia,0,0
+ABW,Aruba (K. of the Netherlands),Americas,Aruba (K. of the Netherlands),0,0
+AUS,Australia,Asia and the Pacific,Australia,0,0
+AUT,Austria,Europe,Austria,0,0
+AZE,Azerbaijan,Europe,Azerbaijan,0,0
+BHS,Bahamas,Americas,Bahamas,0,0
+BHR,Bahrain,Middle East and North Africa,Bahrain,0,0
+BGD,Bangladesh,Asia and the Pacific,Bangladesh,1,0
+BRB,Barbados,Americas,Barbados,0,0
+BLR,Belarus,Europe,Belarus,0,0
+BEL,Belgium,Europe,Belgium,0,0
+BLZ,Belize,Americas,Belize,0,0
+BEN,Benin,West and Central Africa,Benin,1,0
+BMU,Bermuda (GBR),Americas,Bermuda (GBR),0,0
+BTN,Bhutan,Asia and the Pacific,Bhutan,0,0
+VEN,Bolivarian Republic of Venezuela,Americas,Venezuela,0,0
+BIH,Bosnia and Herzegovina,Europe,Bosnia and Herzegovina,0,0
+BWA,Botswana,Eastern and Southern Africa,Botswana,0,0
+BRA,Brazil,Americas,Brazil,0,0
+VGB,British Virgin Islands (GBR),Americas,British Virgin Islands (GBR),0,0
+BRN,Brunei Darussalam,Asia and the Pacific,Brunei Darussalam,0,0
+BGR,Bulgaria,Europe,Bulgaria,0,0
+BFA,Burkina Faso,West and Central Africa,Burkina Faso,0,0
+BDI,Burundi,Eastern and Southern Africa,Burundi,1,0
+CPV,Cabo Verde,West and Central Africa,Cabo Verde,1,0
+KHM,Cambodia,Asia and the Pacific,Cambodia,0,0
+CMR,Cameroon,West and Central Africa,Cameroon,1,0
+CAN,Canada,Americas,Canada,0,0
+CYM,Cayman Islands (GBR),Americas,Cayman Islands (GBR),0,0
+CAF,Central African Republic,West and Central Africa,Central African Republic,0,0
+TCD,Chad,West and Central Africa,Chad,1,0
+CHL,Chile,Americas,Chile,0,0
+CHN,China,Asia and the Pacific,China,0,0
+COL,Colombia,Americas,Colombia,0,0
+COM,Comoros,Eastern and Southern Africa,Comoros,0,0
+COK,Cook Islands (NZL),Asia and the Pacific,Cook Islands (NZL),0,0
+CRI,Costa Rica,Americas,Costa Rica,0,0
+HRV,Croatia,Europe,Croatia,0,0
+CUB,Cuba,Americas,Cuba,0,0
+CUW,Curaçao (K. of the Netherlands),Americas,Curaçao (K. of the Netherlands),0,0
+CYP,Cyprus,Europe,Cyprus,0,0
+CZE,Czechia,Europe,Czechia,0,0
+CIV,Côte d'Ivoire,West and Central Africa,Ivory Coast,1,0
+PRK,Democratic People's Rep. of Korea,Asia and the Pacific,North Korea,0,0
+COD,Democratic Republic of the Congo,West and Central Africa,Democratic Republic of the Congo,1,0
+DNK,Denmark,Europe,Denmark,0,0
+DJI,Djibouti,Eastern and Southern Africa,Djibouti,1,0
+DMA,Dominica,Americas,Dominica,0,0
+DOM,Dominican Republic,Americas,Dominican Republic,0,0
+ECU,Ecuador,Americas,Ecuador,1,0
+EGY,Egypt,Middle East and North Africa,Egypt,0,0
+SLV,El Salvador,Americas,El Salvador,0,0
+GNQ,Equatorial Guinea,West and Central Africa,Equatorial Guinea,0,0
+ERI,Eritrea,Eastern and Southern Africa,Eritrea,0,0
+EST,Estonia,Europe,Estonia,0,0
+SWZ,Eswatini,Eastern and Southern Africa,Eswatini,1,0
+ETH,Ethiopia,Eastern and Southern Africa,Ethiopia,0,0
+FSM,Federated States of Micronesia,Asia and the Pacific,Federated States of Micronesia,0,0
+FJI,Fiji,Asia and the Pacific,Fiji,0,0
+FIN,Finland,Europe,Finland,0,0
+FRA,France,Europe,France,0,0
+GUF,French Guiana (FRA),Europe,French Guiana (FRA),0,0
+NCL,French New Caledonia (FRA),Europe,French New Caledonia (FRA),0,0
+PYF,French Polynesia (FRA),Europe,French Polynesia (FRA),0,0
+ATF,French Southern Territories,Unspecified,French Southern Territories,0,0
+GAB,Gabon,West and Central Africa,Gabon,0,0
+GMB,Gambia,West and Central Africa,Gambia,0,0
+GEO,Georgia,Europe,Georgia,0,0
+DEU,Germany,Europe,Germany,0,0
+GHA,Ghana,West and Central Africa,Ghana,1,0
+GRC,Greece,Europe,Greece,0,0
+GRL,Greenland,Americas,Greenland,0,0
+GRD,Grenada,Americas,Grenada,0,0
+GLP,Guadeloupe (FRA),Europe,Guadeloupe (FRA),0,0
+GUM,Guam,Asia and the Pacific,Guam,0,0
+GTM,Guatemala,Americas,Guatemala,1,0
+GIN,Guinea,West and Central Africa,Guinea,1,0
+GNB,Guinea-Bissau,West and Central Africa,Guinea-Bissau,0,0
+GUY,Guyana,Americas,Guyana,0,0
+HTI,Haiti,Americas,Haiti,1,0
+VAT,Holy See,Europe,Holy See,0,0
+HND,Honduras,Americas,Honduras,1,0
+HKG,Hong Kong (CHN),Asia and the Pacific,Hong Kong (CHN),0,0
+HUN,Hungary,Europe,Hungary,0,0
+ISL,Iceland,Europe,Iceland,0,0
+IND,India,Asia and the Pacific,India,0,0
+IDN,Indonesia,Asia and the Pacific,Indonesia,0,0
+IRQ,Iraq,Middle East and North Africa,Iraq,0,0
+IRL,Ireland,Europe,Ireland,0,0
+IRN,Islamic Republic of Iran,Asia and the Pacific,Iran,0,0
+IMN,Isle of Man,Europe,Isle of Man,0,0
+ISR,Israel,Middle East and North Africa,Israel,0,0
+ITA,Italy,Europe,Italy,0,0
+JAM,Jamaica,Americas,Jamaica,0,0
+JPN,Japan,Asia and the Pacific,Japan,0,0
+JEY,Jersey,Europe,Jersey,0,0
+JOR,Jordan,Middle East and North Africa,Jordan,0,0
+KAZ,Kazakhstan,Asia and the Pacific,Kazakhstan,0,0
+KEN,Kenya,Eastern and Southern Africa,Kenya,1,0
+KIR,Kiribati,Asia and the Pacific,Kiribati,0,0
+XKX,Kosovo,Europe,Kosovo,0,0
+KWT,Kuwait,Middle East and North Africa,Kuwait,0,0
+KGZ,Kyrgyzstan,Asia and the Pacific,Kyrgyzstan,0,0
+LAO,Lao People's Democratic Republic,Asia and the Pacific,Laos,0,0
+LVA,Latvia,Europe,Latvia,0,0
+LBN,Lebanon,Middle East and North Africa,Lebanon,1,0
+LSO,Lesotho,Eastern and Southern Africa,Lesotho,1,0
+LBR,Liberia,West and Central Africa,Liberia,1,0
+LBY,Libya,Middle East and North Africa,Libya,0,0
+LIE,Liechtenstein,Europe,Liechtenstein,0,0
+LTU,Lithuania,Europe,Lithuania,0,0
+LUX,Luxembourg,Europe,Luxembourg,0,0
+MAC,Macao (CHN),Asia and the Pacific,Macao (CHN),0,0
+MDG,Madagascar,Eastern and Southern Africa,Madagascar,1,0
+MWI,Malawi,Eastern and Southern Africa,Malawi,1,0
+MYS,Malaysia,Asia and the Pacific,Malaysia,0,0
+MDV,Maldives,Asia and the Pacific,Maldives,0,0
+MLI,Mali,West and Central Africa,Mali,1,0
+MLT,Malta,Europe,Malta,0,0
+MHL,Marshall Islands,Asia and the Pacific,Marshall Islands,0,0
+MTQ,Martinique (FRA),Europe,Martinique (FRA),0,0
+MRT,Mauritania,Middle East and North Africa,Mauritania,1,0
+MUS,Mauritius,Eastern and Southern Africa,Mauritius,0,0
+MYT,Mayotte,Eastern and Southern Africa,Mayotte,0,0
+MEX,Mexico,Americas,Mexico,0,0
+MCO,Monaco,Europe,Monaco,0,0
+MNG,Mongolia,Asia and the Pacific,Mongolia,0,0
+MNE,Montenegro,Europe,Montenegro,0,0
+MAR,Morocco,Middle East and North Africa,Morocco,0,0
+MOZ,Mozambique,Eastern and Southern Africa,Mozambique,1,0
+MMR,Myanmar,Asia and the Pacific,Myanmar,0,0
+NAM,Namibia,Eastern and Southern Africa,Namibia,0,0
+NRU,Naoero,Asia and the Pacific,Naoero,0,0
+NPL,Nepal,Asia and the Pacific,Nepal,0,0
+NLD,Netherlands (Kingdom of the),Europe,Netherlands,0,0
+NZL,New Zealand,Asia and the Pacific,New Zealand,0,0
+NIC,Nicaragua,Americas,Nicaragua,0,0
+NER,Niger,West and Central Africa,Niger,1,0
+NGA,Nigeria,West and Central Africa,Nigeria,1,0
+NIU,Niue (NZL),Asia and the Pacific,Niue (NZL),0,0
+MKD,North Macedonia,Europe,North Macedonia,0,0
+MNP,Northern Mariana Islands,Asia and the Pacific,Northern Mariana Islands,0,0
+NOR,Norway,Europe,Norway,0,0
+OMN,Oman,Middle East and North Africa,Oman,0,0
+PAK,Pakistan,Asia and the Pacific,Pakistan,1,0
+PLW,Palau,Asia and the Pacific,Palau,0,0
+PAN,Panama,Americas,Panama,0,0
+PNG,Papua New Guinea,Asia and the Pacific,Papua New Guinea,0,0
+PRY,Paraguay,Americas,Paraguay,0,0
+PER,Peru,Americas,Peru,0,0
+PHL,Philippines,Asia and the Pacific,Philippines,0,0
+BOL,Plurinational State of Bolivia,Americas,Bolivia,0,0
+POL,Poland,Europe,Poland,0,0
+PRT,Portugal,Europe,Portugal,0,0
+PRI,Puerto Rico (USA),Americas,Puerto Rico (USA),0,0
+QAT,Qatar,Middle East and North Africa,Qatar,0,0
+KOR,Republic of Korea,Asia and the Pacific,South Korea,0,0
+MDA,Republic of Moldova,Europe,Moldova,0,0
+COG,Republic of the Congo,West and Central Africa,Republic of the Congo,0,0
+ROU,Romania,Europe,Romania,0,0
+RUS,Russian Federation,Europe,Russia,0,0
+RWA,Rwanda,Eastern and Southern Africa,Rwanda,0,0
+REU,Réunion,Eastern and Southern Africa,Réunion,0,0
+KNA,Saint Kitts and Nevis,Americas,Saint Kitts and Nevis,0,0
+LCA,Saint Lucia,Americas,Saint Lucia,0,0
+VCT,Saint Vincent and the Grenadines,Americas,Saint Vincent and the Grenadines,0,0
+WSM,Samoa,Asia and the Pacific,Samoa,0,0
+STP,Sao Tome and Principe,West and Central Africa,Sao Tome and Principe,0,0
+SAU,Saudi Arabia,Middle East and North Africa,Saudi Arabia,0,0
+SEN,Senegal,West and Central Africa,Senegal,1,0
+SRB,Serbia*,Europe,Serbia*,0,0
+SYC,Seychelles,Eastern and Southern Africa,Seychelles,0,0
+SLE,Sierra Leone,West and Central Africa,Sierra Leone,1,0
+SGP,Singapore,Asia and the Pacific,Singapore,0,0
+SXM,Sint Maarten (K. of the Netherlands),Americas,Sint Maarten (K. of the Netherlands),0,0
+SVK,Slovakia,Europe,Slovakia,0,0
+SVN,Slovenia,Europe,Slovenia,0,0
+SLB,Solomon Islands,Asia and the Pacific,Solomon Islands,0,0
+SOM,Somalia,Eastern and Southern Africa,Somalia,1,0
+ZAF,South Africa,Eastern and Southern Africa,South Africa,0,0
+SSD,South Sudan,Eastern and Southern Africa,South Sudan,0,0
+ESP,Spain,Europe,Spain,0,0
+LKA,Sri Lanka,Asia and the Pacific,Sri Lanka,0,0
+MAF,St. Martin (French part),Americas,St. Martin (French part),0,0
+PSE,State of Palestine,Middle East and North Africa,Palestine,1,0
+STA,Stateless,Unspecified,Stateless,0,1
+SDN,Sudan,Eastern and Southern Africa,Sudan,1,0
+SUR,Suriname,Americas,Suriname,0,0
+SJM,Svalbard and Jan Mayen Islands,Europe,Svalbard and Jan Mayen Islands,0,0
+SWE,Sweden,Europe,Sweden,0,0
+CHE,Switzerland,Europe,Switzerland,0,0
+SYR,Syrian Arab Republic,Middle East and North Africa,Syria,0,0
+TWN,"Taiwan, China",Asia and the Pacific,"Taiwan, China",0,0
+TJK,Tajikistan,Asia and the Pacific,Tajikistan,0,0
+THA,Thailand,Asia and the Pacific,Thailand,0,0
+TIB,Tibet,Asia and the Pacific,Tibet,0,1
+TLS,Timor-Leste,Asia and the Pacific,Timor-Leste,0,0
+TGO,Togo,West and Central Africa,Togo,1,0
+TON,Tonga,Asia and the Pacific,Tonga,0,0
+TTO,Trinidad and Tobago,Americas,Trinidad and Tobago,0,0
+TUN,Tunisia,Middle East and North Africa,Tunisia,0,0
+TKM,Turkmenistan,Asia and the Pacific,Turkmenistan,0,0
+TCA,Turks and Caicos Islands (GBR),Americas,Turks and Caicos Islands (GBR),0,0
+TUV,Tuvalu,Asia and the Pacific,Tuvalu,0,0
+TUR,Türkiye,Europe,Turkey,0,0
+UGA,Uganda,Eastern and Southern Africa,Uganda,1,0
+UKR,Ukraine,Europe,Ukraine,0,0
+ARE,United Arab Emirates,Middle East and North Africa,United Arab Emirates,0,0
+GBR,United Kingdom of Great Britain and Northern Ireland,Europe,United Kingdom,0,0
+TZA,United Republic of Tanzania,Eastern and Southern Africa,Tanzania,1,0
+USA,United States of America,Americas,United States,0,0
+UKN,Unspecified,Unspecified,Unspecified,0,1
+URY,Uruguay,Americas,Uruguay,0,0
+UZB,Uzbekistan,Asia and the Pacific,Uzbekistan,0,0
+VUT,Vanuatu,Asia and the Pacific,Vanuatu,0,0
+VNM,Viet Nam,Asia and the Pacific,Vietnam,0,0
+VIR,Virgin Islands,Americas,Virgin Islands,0,0
+ESH,Western Sahara,Middle East and North Africa,Western Sahara,0,0
+YEM,Yemen,Middle East and North Africa,Yemen,1,0
+ZMB,Zambia,Eastern and Southern Africa,Zambia,1,0
+ZWE,Zimbabwe,Eastern and Southern Africa,Zimbabwe,0,0

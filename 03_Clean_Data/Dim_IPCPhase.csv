@@ -1,0 +1,6 @@
+﻿PhaseCode,PhaseNumber,PhaseName,IsPhase3Plus,PhaseColor
+Phase1,1,1 - Minimal,0,#CDFACD
+Phase2,2,2 - Stressed,0,#FAE61E
+Phase3,3,3 - Crisis,1,#E67800
+Phase4,4,4 - Emergency,1,#C80000
+Phase5,5,5 - Catastrophe/Famine,1,#640000

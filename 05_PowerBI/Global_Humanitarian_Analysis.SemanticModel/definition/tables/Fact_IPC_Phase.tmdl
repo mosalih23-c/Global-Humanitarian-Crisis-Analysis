@@ -1,0 +1,43 @@
+table Fact_IPC_Phase
+	lineageTag: c1b745b2-4475-26c4-e879-5295ef7ae3ad
+
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: eb58b705-a772-efdd-1b0a-ab0957c87c81
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhaseCode
+		dataType: string
+		isHidden
+		lineageTag: c6f44a42-001a-c9a2-9972-22b68a03062a
+		summarizeBy: none
+		sourceColumn: PhaseCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Population
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: bcd55f2b-3d23-7cd5-82a0-c81cedac1422
+		summarizeBy: none
+		sourceColumn: Population
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_IPC_Phase = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_IPC_Phase.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ISO3", type text}, {"PhaseCode", type text}, {"Population", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

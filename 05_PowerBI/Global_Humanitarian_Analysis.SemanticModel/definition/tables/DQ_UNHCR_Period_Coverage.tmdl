@@ -1,0 +1,41 @@
+table DQ_UNHCR_Period_Coverage
+	lineageTag: 38ed7aaf-474c-666f-d1d6-475659fb7cd4
+
+	column PeriodLabel
+		dataType: string
+		lineageTag: 493120d6-256e-7d86-3890-3236124f5efc
+		summarizeBy: none
+		sourceColumn: PeriodLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Refugees
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7cce685e-c1d6-c009-6a33-4142fdd415ef
+		summarizeBy: none
+		sourceColumn: Refugees
+
+		annotation SummarizationSetBy = Automatic
+
+	column HostCountriesReporting
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1a0cf329-96a6-cfc7-c39d-912ab6446b69
+		summarizeBy: none
+		sourceColumn: HostCountriesReporting
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DQ_UNHCR_Period_Coverage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "DQ_UNHCR_Period_Coverage.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PeriodLabel", type text}, {"Refugees", Int64.Type}, {"HostCountriesReporting", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

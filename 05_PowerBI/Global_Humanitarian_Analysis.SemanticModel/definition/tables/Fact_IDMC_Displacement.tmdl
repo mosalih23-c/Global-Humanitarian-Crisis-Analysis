@@ -1,0 +1,69 @@
+table Fact_IDMC_Displacement
+	lineageTag: 15e2087f-5583-1f1e-bd3d-1700225402db
+
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: a978b8e0-1c5d-5f17-3b43-570ee3533485
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		isHidden
+		lineageTag: d92da733-c616-aedb-b5ae-650c78d22913
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cause
+		dataType: string
+		lineageTag: fe999f30-595c-fe33-bd54-c2e93724b987
+		summarizeBy: none
+		sourceColumn: Cause
+
+		annotation SummarizationSetBy = Automatic
+
+	column Metric
+		dataType: string
+		lineageTag: 321d72d2-b7ea-e89c-878a-21e1ae9a8955
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 45678b10-b013-3eb7-2860-0709a512287c
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueRaw
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 69935c64-3d81-6720-a4b5-828a9a4b3027
+		summarizeBy: none
+		sourceColumn: ValueRaw
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_IDMC_Displacement = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_IDMC_Displacement.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ISO3", type text}, {"Year", Int64.Type}, {"Cause", type text}, {"Metric", type text}, {"Value", Int64.Type}, {"ValueRaw", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

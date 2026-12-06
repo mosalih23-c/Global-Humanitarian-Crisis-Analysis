@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 420,
+            "y": 40
+          },
+          "nodeIndex": "Fact_UNHCR_Population",
+          "nodeLineageTag": "f620e083-06f1-e3e0-c373-f87440afeb75",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 420,
+            "y": 420
+          },
+          "nodeIndex": "Fact_IDMC_Displacement",
+          "nodeLineageTag": "15e2087f-5583-1f1e-bd3d-1700225402db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 420
+          },
+          "nodeIndex": "Fact_IPC_FoodInsecurity",
+          "nodeLineageTag": "868b2c33-219e-5839-cb44-0f716f191b9f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 760
+          },
+          "nodeIndex": "Fact_IPC_Phase",
+          "nodeLineageTag": "c1b745b2-4475-26c4-e879-5295ef7ae3ad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 40,
+            "y": 300
+          },
+          "nodeIndex": "Dim_Country",
+          "nodeLineageTag": "7a7b1d1e-a3d6-1e57-80e3-c64e20478a07",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 820,
+            "y": 40
+          },
+          "nodeIndex": "Dim_Year",
+          "nodeLineageTag": "19462c3d-44fa-ee31-0538-970da12f49ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1120,
+            "y": 40
+          },
+          "nodeIndex": "Dim_PopulationType",
+          "nodeLineageTag": "fd20c84e-addd-ced0-0073-3b76f980ac28",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1120,
+            "y": 300
+          },
+          "nodeIndex": "Dim_AgeGroup",
+          "nodeLineageTag": "be499651-50a0-444f-05aa-debdc90da4f6",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1120,
+            "y": 700
+          },
+          "nodeIndex": "Dim_IPCPhase",
+          "nodeLineageTag": "9e28aee2-4912-67e2-06fa-b466bdd05f03",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 40,
+            "y": 40
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "66032ea1-6fbc-19b4-4351-493c4c225760",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 40
+          },
+          "nodeIndex": "DQ_Coverage_vs_Official",
+          "nodeLineageTag": "990b3396-0bdc-91a3-aedb-d0dac008b9a5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1420,
+            "y": 360
+          },
+          "nodeIndex": "DQ_UNHCR_Period_Coverage",
+          "nodeLineageTag": "38ed7aaf-474c-666f-d1d6-475659fb7cd4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

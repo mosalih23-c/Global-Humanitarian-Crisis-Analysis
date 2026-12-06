@@ -1,0 +1,98 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "f4bba2726ff3b54bcaa1",
+  "position": {
+    "x": 948,
+    "y": 620,
+    "z": 10000,
+    "height": 436,
+    "width": 940,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Known limitations",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#0B2545",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- The UNHCR extract contains only the 'National disaggregate' reporting type: end-2024 refugees are 52% of the official 31M. Mid-2026 is the most complete snapshot and drives the refugee KPIs.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- Mid-2026 UNHCR figures are preliminary mid-year statistics.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- New displacements count movements, not unique people.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- IPC/CH figures cover different analysis periods and partial national coverage (see Coverage %); they are not a single global point-in-time total.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- Disaster IDP stock estimates before 2019 are sparse.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#252423",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

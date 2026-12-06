@@ -1,0 +1,67 @@
+table Dim_Country
+	lineageTag: 7a7b1d1e-a3d6-1e57-80e3-c64e20478a07
+
+	column ISO3
+		dataType: string
+		lineageTag: a6d53b27-9d48-ba8f-6ec0-5f211644200a
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 569632b3-ddd9-9cb1-17dd-d4e01bf30fd4
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 98acb6ed-8d4e-e235-080a-c113c65aec2e
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column MapName
+		dataType: string
+		dataCategory: Country
+		lineageTag: 9619c543-5833-378f-356c-5b08511ba644
+		summarizeBy: none
+		sourceColumn: MapName
+
+		annotation SummarizationSetBy = Automatic
+
+	column InIPC
+		dataType: int64
+		formatString: #,0
+		lineageTag: 95991328-2a7f-1b11-fc2d-0e0215622e46
+		summarizeBy: none
+		sourceColumn: InIPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsAggregate
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: bb62902c-42d0-cf40-df0e-8473d2e7b167
+		summarizeBy: none
+		sourceColumn: IsAggregate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Country.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ISO3", type text}, {"Country", type text}, {"Region", type text}, {"MapName", type text}, {"InIPC", Int64.Type}, {"IsAggregate", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

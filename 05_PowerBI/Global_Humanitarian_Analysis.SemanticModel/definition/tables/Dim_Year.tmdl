@@ -1,0 +1,41 @@
+table Dim_Year
+	lineageTag: 19462c3d-44fa-ee31-0538-970da12f49ca
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b7e58d1-095a-5998-340e-0c1db59235ba
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearLabel
+		dataType: string
+		sortByColumn: Year
+		lineageTag: 5e392327-739d-51d7-ad69-95a840d0f757
+		summarizeBy: none
+		sourceColumn: YearLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsLatestFullYear
+		dataType: int64
+		lineageTag: 69411d1f-45c5-b423-681e-bc0cf5e8c73e
+		summarizeBy: none
+		sourceColumn: IsLatestFullYear
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Year.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Year", Int64.Type}, {"YearLabel", type text}, {"IsLatestFullYear", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,139 @@
+table Fact_IPC_FoodInsecurity
+	lineageTag: 868b2c33-219e-5839-cb44-0f716f191b9f
+
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: 82bbb45c-fb3e-af09-31fd-141828cd6a0f
+		summarizeBy: none
+		sourceColumn: ISO3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: a5c4d4b4-9be4-f53a-dbcd-d53e6d176fc9
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column System
+		dataType: string
+		lineageTag: 77814815-b26a-8a2a-f1e3-75e84ac5baa6
+		summarizeBy: none
+		sourceColumn: System
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoveragePct
+		dataType: double
+		formatString: 0%
+		lineageTag: 67ccfc2e-04e0-f821-c4de-450cb88ae229
+		summarizeBy: none
+		sourceColumn: CoveragePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodFrom
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 722f8d6b-b5c2-eb61-d4f7-32ae7d473680
+		summarizeBy: none
+		sourceColumn: PeriodFrom
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodTo
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 8d98412e-b02e-200f-3286-00c0ce2a3f1a
+		summarizeBy: none
+		sourceColumn: PeriodTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnalysedPopulation
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2464e796-e31f-3f8b-f8bc-c09d649391e0
+		summarizeBy: none
+		sourceColumn: AnalysedPopulation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase1
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2f441b4b-d44e-7ea0-f2ea-72268ab7670f
+		summarizeBy: none
+		sourceColumn: Phase1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase2
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc8aed42-8a93-88e3-b988-59883514741e
+		summarizeBy: none
+		sourceColumn: Phase2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase3
+		dataType: int64
+		formatString: #,0
+		lineageTag: 97c40968-bc70-5c10-572f-0c124f609b2d
+		summarizeBy: none
+		sourceColumn: Phase3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase4
+		dataType: int64
+		formatString: #,0
+		lineageTag: b8bc1f21-1d2c-9fab-0366-1189a4310f86
+		summarizeBy: none
+		sourceColumn: Phase4
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase5
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5fb12b01-a5e9-5c9e-7514-48b2be86bc1a
+		summarizeBy: none
+		sourceColumn: Phase5
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase3Plus
+		dataType: int64
+		formatString: #,0
+		lineageTag: 95231569-ac84-92ae-746c-c44f9293e7cd
+		summarizeBy: none
+		sourceColumn: Phase3Plus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phase3PlusShare
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 43f36b3c-f955-c850-482c-1b051dd29029
+		summarizeBy: none
+		sourceColumn: Phase3PlusShare
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_IPC_FoodInsecurity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_IPC_FoodInsecurity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ISO3", type text}, {"Country", type text}, {"System", type text}, {"CoveragePct", type number}, {"PeriodFrom", type date}, {"PeriodTo", type date}, {"AnalysedPopulation", Int64.Type}, {"Phase1", Int64.Type}, {"Phase2", Int64.Type}, {"Phase3", Int64.Type}, {"Phase4", Int64.Type}, {"Phase5", Int64.Type}, {"Phase3Plus", Int64.Type}, {"Phase3PlusShare", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

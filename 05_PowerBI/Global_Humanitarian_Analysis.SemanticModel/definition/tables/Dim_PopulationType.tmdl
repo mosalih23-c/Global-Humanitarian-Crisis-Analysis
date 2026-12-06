@@ -1,0 +1,64 @@
+table Dim_PopulationType
+	lineageTag: fd20c84e-addd-ced0-0073-3b76f980ac28
+
+	column PopTypeCode
+		dataType: string
+		lineageTag: 59262913-62a7-29f5-0ed3-b90e6e86357e
+		summarizeBy: none
+		sourceColumn: PopTypeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopulationType
+		dataType: string
+		lineageTag: 570211fe-448a-a99e-baaf-3bed51583931
+		summarizeBy: none
+		sourceColumn: PopulationType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataSource
+		dataType: string
+		lineageTag: b7dd5262-1cba-c289-b305-399d7365f99f
+		summarizeBy: none
+		sourceColumn: DataSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopGroup
+		dataType: string
+		lineageTag: 2a60fa2b-2f05-49b7-2bb9-70696ba2b21c
+		summarizeBy: none
+		sourceColumn: PopGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column PopSubGroup
+		dataType: string
+		lineageTag: 4475302c-789b-6ce9-8167-6b7e588f8197
+		summarizeBy: none
+		sourceColumn: PopSubGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ad0b495-0158-ef62-aba6-7656c967f274
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_PopulationType = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_PopulationType.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PopTypeCode", type text}, {"PopulationType", type text}, {"DataSource", type text}, {"PopGroup", type text}, {"PopSubGroup", type text}, {"SortOrder", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

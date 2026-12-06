@@ -1,0 +1,15 @@
+﻿PopTypeCode,PopulationType,DataSource,PopGroup,PopSubGroup,SortOrder
+REF_UNHCR,Refugees under UNHCR's mandate,UNHCR official population statistics on people affected by forced displacement and statelessness,Refugees,Refugees & people in need of int'l protection,1
+REF_UNRWA,Refugees under UNRWA's mandate,UNRWA population statistics on refugees from Palestine under UNRWA's mandate,Refugees,Refugees & people in need of int'l protection,2
+OIP,Other people in need of international protection,UNHCR official population statistics on people affected by forced displacement and statelessness,Refugees,Refugees & people in need of int'l protection,3
+ASY,Asylum-seekers,UNHCR official population statistics on people affected by forced displacement and statelessness,Asylum-seekers,Asylum-seekers,4
+IDP_UNHCR,IDPs protected/assisted by UNHCR,UNHCR official population statistics on people affected by forced displacement and statelessness,IDPs (UNHCR),IDPs protected/assisted by UNHCR,5
+RDP,IDP returnees,UNHCR official population statistics on people affected by forced displacement and statelessness,Returnees,IDP returnees,6
+RET,Refugee returnees,UNHCR official population statistics on people affected by forced displacement and statelessness,Returnees,Refugee returnees,7
+STA,Stateless people,UNHCR official population statistics on people affected by forced displacement and statelessness,Stateless,Stateless,8
+STA_D,Stateless displaced,UNHCR official population statistics on people affected by forced displacement and statelessness,Stateless,Stateless,9
+STA_ND,Stateless non-displaced,UNHCR official population statistics on people affected by forced displacement and statelessness,Stateless,Stateless,10
+NAT,Naturalized refugees,Government reported statistics on naturalization,Solutions,Naturalization,11
+RASP,Resettlement arrivals & sponsorship pathways,Government reported statistics on resettlement arrivals and sponsorship pathways,Solutions,Resettlement & complementary pathways,12
+OOC,Others of concern to UNHCR,UNHCR official population statistics on people affected by forced displacement and statelessness,Others,Others of concern,13
+HST,Host community,UNHCR official population statistics on people affected by forced displacement and statelessness,Others,Host community,14
